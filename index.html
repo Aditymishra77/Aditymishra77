@@ -12,7 +12,8 @@
     <div class="container">
         <h1>PDF Maker</h1>
         <p>Type your text below and click the button to generate a PDF.</p>
-        <textarea id="pdf-content" placeholder="Enter text here..."></textarea>
+        <div id="message-container" aria-live="polite"></div>
+        <textarea id="pdf-content" aria-label="Content for PDF" placeholder="Enter text here..."></textarea>
         <button id="generate-btn">Generate PDF</button>
     </div>
     <script src="app.js"></script>

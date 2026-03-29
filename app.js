@@ -1,14 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
     const pdfContent = document.getElementById('pdf-content');
+    const messageContainer = document.getElementById('message-container');
+
+    const showMessage = (message, isError = false) => {
+        messageContainer.innerHTML = `<div class="message ${isError ? 'error' : ''}">${message}</div>`;
+    };
+
+    const clearMessage = () => {
+        messageContainer.innerHTML = '';
+    };
+
+    pdfContent.addEventListener('input', clearMessage);
 
     generateBtn.addEventListener('click', () => {
         const text = pdfContent.value;
 
         if (!text.trim()) {
-            alert('Please enter some text before generating a PDF.');
+            showMessage('Please enter some text before generating a PDF.', true);
             return;
         }
+
+        clearMessage();
 
         // Initialize jsPDF
         const { jsPDF } = window.jspdf;
@@ -21,5 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Save the generated PDF
         doc.save('document.pdf');
+
+        showMessage('PDF generated successfully!');
     });
 });
