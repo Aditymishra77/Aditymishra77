@@ -39,26 +39,35 @@ const fs = require('fs');
 
         console.log(`Downloaded to ${downloadPath}`);
 
-        if (fs.existsSync(downloadPath)) {
-            const stats = fs.statSync(downloadPath);
+        try {
+            const stats = await fs.promises.stat(downloadPath);
             if (stats.size > 0) {
                 console.log(`SUCCESS: PDF file generated and saved correctly! Size: ${stats.size} bytes`);
             } else {
                 console.error('ERROR: Downloaded file is empty.');
-                process.exit(1);
+                process.exitCode = 1;
+                return;
             }
-        } else {
-            console.error('ERROR: File was not saved to disk.');
-            process.exit(1);
+        } catch (error) {
+            console.error('ERROR: File was not saved to disk.', error);
+            process.exitCode = 1;
+            return;
         }
 
     } catch (error) {
         console.error('Test failed with error:', error);
-        process.exit(1);
+        process.exitCode = 1;
+        return;
     } finally {
         if (browser) {
             console.log('Closing browser...');
             await browser.close();
+        }
+        const downloadPath = path.join(__dirname, 'document.pdf');
+        try {
+            await fs.promises.unlink(downloadPath);
+        } catch (error) {
+            // Ignore if file doesn't exist
         }
     }
 })();
