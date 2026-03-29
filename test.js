@@ -2,6 +2,8 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
+const DOWNLOAD_TIMEOUT_MS = 10000;
+
 (async () => {
     let browser;
     try {
@@ -25,7 +27,7 @@ const fs = require('fs');
         await textarea.fill('Hello, this is a test PDF generated from Playwright!');
 
         // Setup download listener before clicking
-        const downloadPromise = page.waitForEvent('download', { timeout: 10000 });
+        const downloadPromise = page.waitForEvent('download', { timeout: DOWNLOAD_TIMEOUT_MS });
 
         console.log('Clicking generate button...');
         await page.locator('#generate-btn').click();
